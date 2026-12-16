@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XTB — منصة وتطبيق ويب</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #1e1338 0%, #3b1d6e 60%, #5b2c98 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 193, 7, 0.18);
+      color: #ffd54f;
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+    .features {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+      text-align: right;
+    }
+    .feature {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: #ffb300;
+      color: #1a122b;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #a5f3fc;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">مرحباً بك في مشروع XTB</div>
+    <h1>XTB</h1>
+    <p>منصة رقمية قيد التطوير والاختبار على شبكة Pi، تهدف لتقديم تجربة سريعة ومباشرة للمستخدمين.</p>
+
+    <div class="features">
+      <div class="feature">⚡ واجهة خفيفة وسريعة التصفح على الجوال</div>
+      <div class="feature">🔗 ربط مباشر عبر النطاق الرسمي للمشروع</div>
+      <div class="feature">🧪 مرحلة اختبار وتطوير مستمرة</div>
+    </div>
+
+    <button class="btn" id="visitBtn" type="button">تأكيد زيارة الصفحة</button>
+    <div class="status" id="statusMsg"></div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('visitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    btn.addEventListener('click', () => {
+      statusMsg.textContent = 'شكراً لزيارتك صفحة XTB — تم تسجيل تفاعلك بنجاح.';
+    });
+  </script>
+</body>
+</html>
