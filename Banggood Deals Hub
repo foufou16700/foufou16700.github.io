@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banggood Deals Hub | Pi Network</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ff6a00;
+      --accent-hover: #ea580c;
+      --gold: #f5b700;
+      --border: rgba(255, 255, 255, 0.09);
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", sans-serif;
+      background: radial-gradient(circle at top, #1b263b 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: grid;
+      place-items: center;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .pi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 183, 0, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(245, 183, 0, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 40px 0 28px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 106, 0, 0.5);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .discount {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .thumb {
+      height: 120px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 106, 0, 0.18), rgba(245, 183, 0, 0.12));
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .price-pi {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .price-old {
+      color: var(--muted);
+      text-decoration: line-through;
+      font-size: 0.85rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .status-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      margin-left: 8px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: 0.3s;
+      z-index: 50;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge">B</div>
+        <span>Banggood Deals Hub</span>
+      </div>
+      <div class="pi-pill">π Pi Network Mainnet</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>أقوى عروض التسوق عبر <span>Banggood Deals Hub</span></h1>
+      <p>منصة منسقة لاكتشاف الصفقات والمنتجات المختارة وتجهيز تجربة دفع متوافقة مع شبكة Pi Network.</p>
+    </section>
+
+    <div class="status-bar">
+      <div>
+        <span class="dot"></span>
+        <strong>حالة التطبيق:</strong> نشط وجاهز للربط والتحقق على نطاق <code>banggood.pi</code>
+      </div>
+      <div style="color: var(--muted); font-size: 0.88rem;">
+        المسار المستقل: <code>/banggood/</code>
+      </div>
+    </div>
+
+    <section class="controls">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-box"
+        placeholder="ابحث عن منتج أو عرض (مثال: سماعات، إضاءة، منزل، إكسسوارات)..."
+      />
+      <div class="categories" id="categoryBar">
+        <button class="cat-btn active" data-cat="all">الكل</button>
+        <button class="cat-btn" data-cat="إلكترونيات">إلكترونيات</button>
+        <button class="cat-btn" data-cat="المنزل">المنزل</button>
+        <button class="cat-btn" data-cat="أدوات ذكية">أدوات ذكية</button>
+        <button class="cat-btn" data-cat="إكسسوارات">إكسسوارات</button>
+      </div>
+    </section>
+
+    <section class="grid" id="dealsGrid"></section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Banggood Deals Hub — واجهة ويب مخصصة للربط ضمن منظومة Pi Network.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const deals = [
+      {
+        id: 1,
+        title: "سماعة لاسلكية بعزل ضوضاء",
+        category: "إلكترونيات",
+        desc: "بطارية تدوم طويلاً مع صوت نقي ومناسب للسفر والعمل اليومي.",
+        piPrice: "14.5 π",
+        oldPrice: "$39.99",
+        discount: "-45%",
+        icon: "🎧"
+      },
+      {
+        id: 2,
+        title: "مصباح مكتب ذكي بإضاءة متعددة",
+        category: "المنزل",
+        desc: "تحكم سلس في درجة السطوع واللون لحماية العين أثناء القراءة.",
+        piPrice: "9.8 π",
+        oldPrice: "$24.99",
+        discount: "-38%",
+        icon: "💡"
+      },
+      {
+        id: 3,
+        title: "منفاخ هواء محمول للسيارة والرحلات",
+        category: "أدوات ذكية",
+        desc: "شاشة رقمية دقيقة وإيقاف تلقائي عند الوصول للضغط المطلوب.",
+        piPrice: "18.2 π",
+        oldPrice: "$46.00",
+        discount: "-40%",
+        icon: "⚙️"
+      },
+      {
+        id: 4,
+        title: "حقيبة تنظيم كابلات وشواحن مقاومة للماء",
+        category: "إكسسوارات",
+        desc: "تقسيم ذكي يحفظ الشواحن والذاكرة الخارجية والملحقات بأمان.",
+        piPrice: "6.4 π",
+        oldPrice: "$16.50",
+        discount: "-35%",
+        icon: "🎒"
+      },
+      {
+        id: 5,
+        title: "ميزان رقمي ذكي للمطبخ والقهوة",
+        category: "المنزل",
+        desc: "قياس سريع بدقة عالية مع مؤقت مدمج وتصميم أنيق سهل التنظيف.",
+        piPrice: "8.9 π",
+        oldPrice: "$22.00",
+        discount: "-30%",
+        icon: "⚖️"
+      },
+      {
+        id: 6,
+        title: "شاحن سريع متعدد المنافذ للسفر",
+        category: "إلكترونيات",
+        desc: "يشحن الهواتف والأجهزة اللوحية بكفاءة عالية في وقت قصير.",
+        piPrice: "11.2 π",
+        oldPrice: "$29.90",
+        discount: "-42%",
+        icon: "🔌"
+      }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+
+    const grid = document.getElementById("dealsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryBar = document.getElementById("categoryBar");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function renderDeals() {
+      const filtered = deals.filter((item) => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color: var(--muted); grid-column: 1 / -1; text-align: center; padding: 30px;">لا توجد عروض مطابقة لبحثك حالياً.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">${item.category}</span>
+              <span class="discount">${item.discount}</span>
+            </div>
+            <div class="thumb" aria-hidden="true">${item.icon}</div>
+            <div>
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+            <div>
+              <div class="price-row">
+                <span class="price-pi">${item.piPrice}</span>
+                <span class="price-old">${item.oldPrice}</span>
+              </div>
+              <button class="btn" style="margin-top: 12px;" onclick="selectDeal('${item.title.replace(/'/g, "\\'")}', '${item.piPrice}')">
+                اختيار العرض
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    window.selectDeal = function (title, price) {
+      showToast(`تم تحديد "${title}" (${price}) — جاهز لربط الدفع عبر Pi SDK`);
+    };
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderDeals();
+    });
+
+    categoryBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      renderDeals();
+    });
+
+    renderDeals();
+  </script>
+</body>
+</html>
